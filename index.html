@@ -1,0 +1,686 @@
+<!--
+  缺血性卒中血管内治疗数据库平台 - 静态说明首页
+  本文件为纯静态 HTML，用于展示项目简介与变量结构，不依赖任何打包工具。
+-->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>缺血性卒中血管内治疗数据库平台</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="缺血性卒中血管内治疗数据库平台：结构化记录 EVT/IVT 相关临床、影像、操作与随访变量，用于真实世界研究与质量控制。"
+    />
+    <style>
+      /* ==============================
+         全局样式与布局
+         ============================== */
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+          -system-ui, sans-serif;
+        min-height: 100vh;
+        background: radial-gradient(
+          circle at top left,
+          #dbeafe,
+          #eff6ff 35%,
+          #f9fafb 100%
+        );
+        color: #0f172a;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .page-shell {
+        max-width: 1280px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 24px;
+        box-shadow:
+          0 26px 60px rgba(15, 23, 42, 0.18),
+          0 0 0 1px rgba(148, 163, 184, 0.2);
+        backdrop-filter: blur(16px);
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 32px;
+        padding: 32px 36px;
+      }
+
+      @media (max-width: 960px) {
+        .page-shell {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 24px;
+          border-radius: 20px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: 12px;
+        }
+
+        .page-shell {
+          padding: 18px 16px 20px;
+          border-radius: 16px;
+        }
+      }
+
+      /* ==============================
+         左侧：项目简介与功能入口
+         ============================== */
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: rgba(37, 99, 235, 0.08);
+        color: #1d4ed8;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .tag-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+      }
+
+      .hero-title {
+        font-size: 30px;
+        line-height: 1.2;
+        margin-top: 18px;
+        margin-bottom: 8px;
+        color: #020617;
+      }
+
+      @media (max-width: 640px) {
+        .hero-title {
+          font-size: 24px;
+        }
+      }
+
+      .hero-subtitle {
+        font-size: 14px;
+        color: #475569;
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+        margin-bottom: 10px;
+      }
+
+      .btn {
+        border: none;
+        cursor: pointer;
+        border-radius: 999px;
+        font-size: 14px;
+        padding: 10px 18px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: all 160ms ease-out;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: #eff6ff;
+        box-shadow:
+          0 12px 24px rgba(37, 99, 235, 0.38),
+          0 0 0 1px rgba(191, 219, 254, 0.7);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px) translateZ(0);
+        box-shadow:
+          0 16px 30px rgba(37, 99, 235, 0.5),
+          0 0 0 1px rgba(191, 219, 254, 0.9);
+        filter: brightness(1.03);
+      }
+
+      .btn-secondary {
+        background: #020617;
+        color: #e5e7eb;
+      }
+
+      .btn-secondary:hover {
+        transform: translateY(-1px) translateZ(0);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.4);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border: 1px dashed rgba(148, 163, 184, 0.9);
+        color: #334155;
+      }
+
+      .btn-ghost:hover {
+        background: rgba(248, 250, 252, 0.96);
+        border-style: solid;
+      }
+
+      .btn-icon {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        border: 2px solid rgba(219, 234, 254, 0.9);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          135deg,
+          rgba(15, 23, 42, 0.85),
+          rgba(15, 23, 42, 0.65)
+        );
+      }
+
+      .btn-icon-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #38bdf8;
+        box-shadow:
+          0 0 0 2px rgba(56, 189, 248, 0.45),
+          0 0 12px rgba(56, 189, 248, 0.7);
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+        font-size: 11px;
+        color: #64748b;
+      }
+
+      .meta-pill {
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+      }
+
+      .divider {
+        height: 1px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(148, 163, 184, 0),
+          rgba(148, 163, 184, 0.6),
+          rgba(148, 163, 184, 0)
+        );
+        margin: 20px 0 16px;
+      }
+
+      .hint-block {
+        font-size: 13px;
+        color: #475569;
+        line-height: 1.7;
+        background: #f8fafc;
+        border-radius: 14px;
+        padding: 12px 14px;
+        border: 1px dashed #e2e8f0;
+      }
+
+      .hint-block-strong {
+        color: #1e293b;
+        font-weight: 500;
+      }
+
+      /* ==============================
+         右侧：变量结构大纲
+         ============================== */
+
+      .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 10px;
+        gap: 8px;
+      }
+
+      .panel-title {
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #64748b;
+        font-weight: 600;
+      }
+
+      .panel-subtitle {
+        font-size: 11px;
+        color: #9ca3af;
+      }
+
+      .sections-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+        font-size: 13px;
+        align-content: flex-start;
+        max-height: calc(100vh - 140px);
+        overflow: auto;
+        padding-right: 6px;
+      }
+
+      @media (max-width: 960px) {
+        .sections-grid {
+          max-height: none;
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .section-card {
+        border-radius: 14px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        padding: 10px 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .section-card:nth-child(odd) {
+        background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .section-title {
+        font-weight: 600;
+        color: #0f172a;
+        font-size: 13px;
+      }
+
+      .section-badge {
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: #dbeafe;
+        color: #1e40af;
+        white-space: nowrap;
+      }
+
+      .section-badge.secondary {
+        background: #e5e7eb;
+        color: #374151;
+      }
+
+      .section-items {
+        list-style: none;
+        color: #475569;
+        line-height: 1.5;
+      }
+
+      .section-items li::before {
+        content: "•";
+        margin-right: 6px;
+        color: #94a3b8;
+      }
+
+      .section-items li {
+        margin-bottom: 2px;
+      }
+
+      /* ==============================
+         页脚
+         ============================== */
+
+      .footer {
+        margin-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        color: #94a3b8;
+      }
+
+      .footer-right {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+      }
+
+      .status-dot.warn {
+        background: #f97316;
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.25);
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page-shell">
+      <!-- 左侧：项目介绍与操作入口 -->
+      <section>
+        <header>
+          <div class="tag">
+            <span class="tag-dot"></span>
+            <span>Stroke EVT Registry</span>
+          </div>
+          <h1 class="hero-title">缺血性卒中血管内治疗数据库平台</h1>
+          <p class="hero-subtitle">
+            使用结构化变量、统一编码规范化记录每一例急性缺血性卒中血管内治疗
+            （EVT）及相关 IVT 过程，支持多中心协作、真实世界研究、质量控制与建模分析。
+          </p>
+        </header>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#" title="进入病例录入表单（示意入口）">
+            <span class="btn-icon">
+              <span class="btn-icon-dot"></span>
+            </span>
+            <span>进入病例录入表单</span>
+          </a>
+          <a class="btn btn-secondary" href="#" title="查看完整变量字典（示意入口）">
+            <span>浏览变量字典</span>
+          </a>
+          <a class="btn btn-ghost" href="#" title="下载 CRF / 导出模板（示意入口）">
+            下载 CRF / 导出模板
+          </a>
+        </div>
+
+        <div class="meta-row">
+          <span class="meta-pill">涵盖 12 大类核心变量域</span>
+          <span class="meta-pill">适配 EVT / IVT / 桥接治疗路径</span>
+          <span class="meta-pill">支持 ICAS-LVO / FDC / rLVO 等标签建模</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="hint-block">
+          <span class="hint-block-strong">建议用法：</span>
+          以本平台变量为基础，根据本中心诊疗流程微调或增加字段，形成本地化 CRF
+          与数据库结构。后续可扩展自动质控规则、导出 CSV/Excel、与影像/检验系统对接以及在线随访管理等功能。
+        </div>
+      </section>
+
+      <!-- 右侧：变量域总览 -->
+      <section>
+        <header class="panel-header">
+          <div>
+            <div class="panel-title">Variable Domains Overview</div>
+            <div class="panel-subtitle">
+              12 大变量域，覆盖从入院前到长期随访与衍生标签
+            </div>
+          </div>
+        </header>
+
+        <div class="sections-grid" aria-label="变量大类概览">
+          <!-- 一、基本信息类 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">一、基本信息类</span>
+              <span class="section-badge">Baseline</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                人口学信息：患者 ID（脱敏编码）、姓名、年龄、性别、种族/民族（如需要）
+              </li>
+              <li>
+                住院类型：直达综合卒中中心 / 转运 / 自行来院
+              </li>
+              <li>既往功能状态：既往 mRS（0–6）</li>
+            </ul>
+          </article>
+
+          <!-- 二、危险因素与既往病史类 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">二、危险因素与既往病史类</span>
+              <span class="section-badge">Risk Factors</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                常见危险因素：高血压、糖尿病、血脂异常、冠心病 / 心肌梗死、心力衰竭、房颤/房扑
+              </li>
+              <li>
+                既往病史：缺血性卒中 / TIA、脑出血、慢性肾病、慢性肺病、肝病、恶性肿瘤
+              </li>
+              <li>
+                动脉粥样硬化相关：主动脉 / 颈动脉 / 颅内大动脉粥样硬化、ICAS 等
+              </li>
+              <li>生活方式：吸烟（现吸/既往/从不）、饮酒（现饮/既往/从不）、BMI</li>
+            </ul>
+          </article>
+
+          <!-- 三、发病与入院评估类 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">三、发病与入院评估类</span>
+              <span class="section-badge">Onset &amp; ED</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                时间信息：Last-seen-well（末次正常）、首发症状时间、LSW-to-door
+              </li>
+              <li>到院方式：120 / 转运 / 自行</li>
+              <li>卒中类型：前循环 / 后循环</li>
+              <li>
+                神经功能：NIHSS 入院评分、是否轻型卒中（如 NIHSS ≤5）、是否醒后卒中
+              </li>
+            </ul>
+          </article>
+
+          <!-- 四、影像学类 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">四、影像学类</span>
+              <span class="section-badge">Imaging</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                基线影像：首次影像类型（NCCT / CTA / CTP / MRI / MRA）、ASPECTS / pc-ASPECTS、早期低密度征/出血、24h/随访梗死体积
+              </li>
+              <li>
+                血管解剖与病因：闭塞血管（ICA/M1/M2/M3/BA/VA 等）、闭塞段位、DMVO、BAO、串联病变、侧支循环评分、TOAST 分型、ICAS-LVO
+              </li>
+              <li>
+                灌注与半暗带：核心体积（CBF&lt;30%）、低灌注体积（Tmax&gt;6s）、Penumbra、HIR、各阈值体积与比值、软件与阈值（RAPID / syngo.via 等）
+              </li>
+              <li>
+                组织时钟（衍生变量）：发病到 CTP 时间、核心生长率、可挽救时间窗、EVT 是否在 24h 时间窗内
+              </li>
+            </ul>
+          </article>
+
+          <!-- 五、实验室检查类 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">五、实验室检查类</span>
+              <span class="section-badge">Labs</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                常规化验：血常规（Hb、WBC、Neut、PLT）、血糖、肌酐、eGFR、凝血（PT、INR、aPTT）、血脂（TC、LDL-C、HDL-C、TG）
+              </li>
+              <li>
+                出血 / 纤溶相关（FDC/出血转化研究）：纤维蛋白原、D-dimer
+              </li>
+            </ul>
+          </article>
+
+          <!-- 六、既往和急性期用药类 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">六、既往和急性期用药类</span>
+              <span class="section-badge">Medication</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                发病前 3 个月：他汀（是否、种类、强度）、抗血小板（ASA/Clopidogrel/Ticagrelor 等）、口服抗凝（华法林 / NOAC）、降压药、降糖药
+              </li>
+              <li>
+                急性期溶栓（IVT）：是否 IVT、药物（Alteplase / Tenecteplase / 尿激酶，剂量）、DNT、LSW-to-needle、IVT-to-puncture 时间
+              </li>
+            </ul>
+          </article>
+
+          <!-- 七、血管内治疗（EVT）过程类 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">七、血管内治疗（EVT）过程类</span>
+              <span class="section-badge">EVT Process</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                时间节点：LSW-to-imaging、LSW-to-groin puncture、LSW-to-recanalization、door-to-puncture（DPT）
+              </li>
+              <li>
+                操作与技术：麻醉方式（全麻 / 镇静 / 局麻）、穿刺途径（股动脉 / 桡动脉）、EVT 技术（stent retriever / aspiration / 联合）、取栓 passes 次数、FPE、术前/术后 mTICI / eTICI
+              </li>
+              <li>
+                救援治疗与复通困难：救援 PTA、救援支架、残余狭窄 ≥50%、复通失败/不良（rLVO 相关）
+              </li>
+            </ul>
+          </article>
+
+          <!-- 八、支架、串联病变与 ICAS 相关变量 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">八、支架、串联病变与 ICAS 相关变量</span>
+              <span class="section-badge">Stent &amp; ICAS</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                适应证与病变类型：串联病变（颈内+颅内）、ICAS-LVO、动脉夹层
+              </li>
+              <li>
+                支架操作细节：是否急诊 CAS / 颅内支架、支架类型（CGuard、Wingspan、Enterprise、Solitaire 等）、支架尺寸（直径、长度）、数量（单发 / 多发 / 重叠）、是否合并 PTA（预扩张/后扩张）
+              </li>
+              <li>
+                围手术抗栓策略：肝素总剂量、术中 ASA 剂量、术中/术后 Tirofiban（IA 剂量、IV 滴注剂量与时长）、术后抗血小板方案（DAPT 组合、单抗/抗凝等）、DAPT 计划疗程
+              </li>
+              <li>
+                支架随访：72h 内通畅/再闭塞，3–6 月 / ≥1 年再狭窄程度及是否再次介入
+              </li>
+            </ul>
+          </article>
+
+          <!-- 九、围手术期管理类 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">九、围手术期管理类</span>
+              <span class="section-badge">Peri-Op</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                血压管理：术中、术后最高 SBP / DBP
+              </li>
+              <li>ICU 监护时间（天）、机械通气（是/否）</li>
+              <li>减压性开颅 / 半球切除（DHC）</li>
+            </ul>
+          </article>
+
+          <!-- 十、并发症类 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">十、并发症类</span>
+              <span class="section-badge">Complications</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                出血转化与颅内出血：24–36h 出血类型（ECASS II：HI1/HI2/PH1/PH2/远处出血）、sICH、SAH、cSAH（有无、侧别/范围）
+              </li>
+              <li>
+                支架/介入相关：术中血管穿孔/解离/栓子远移、急性支架内血栓/闭塞、血管痉挛
+              </li>
+              <li>
+                其他并发症：吸入性肺炎、恶性脑水肿、术后癫痫（可选）
+              </li>
+            </ul>
+          </article>
+
+          <!-- 十一、预后与随访类 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">十一、预后与随访类</span>
+              <span class="section-badge">Outcomes</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                早期结局：24h NIHSS、出院 NIHSS、住院天数、7d/出院时死亡（是/否）
+              </li>
+              <li>
+                功能结局：90d mRS（0–6），记录功能独立（0–2 或 0–1 / 0–3 分层）
+              </li>
+              <li>
+                中长期随访：30d / 90d / 1 年死亡，长期卒中复发（时间；缺血/出血），支架人群的末次随访 mRS 及支架通畅
+              </li>
+            </ul>
+          </article>
+
+          <!-- 十二、标签 / 衍生变量 -->
+          <article class="section-card">
+            <div class="section-header">
+              <span class="section-title">十二、标签 / 衍生变量</span>
+              <span class="section-badge secondary">Modeling</span>
+            </div>
+            <ul class="section-items">
+              <li>
+                治疗路径：EVT vs 仅药物、是否桥接治疗（IVT+EVT / 单纯 EVT）、EVT 是否在可挽救时间窗内
+              </li>
+              <li>
+                血管分型：BAO / 前循环 LVO / DMVO（M2/M3/M4）、轻型 BAO（BAO + NIHSS&lt;10）
+              </li>
+              <li>
+                药物与病变标签：既往他汀使用及强度、FDC、ICAS-LVO、串联病变、急诊支架、救援支架
+              </li>
+              <li>复通困难：rLVO（复通失败/困难，是/否）</li>
+            </ul>
+          </article>
+        </div>
+
+        <footer class="footer">
+          <div>本页面为静态预览示意，可作为 CRF / 数据库建库与表单设计的首页原型。</div>
+          <div class="footer-right">
+            <span class="status-dot"></span>
+            <span>准备就绪：可直接部署至 GitHub Pages 或任意静态服务器。</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
